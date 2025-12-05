@@ -1,0 +1,16 @@
+{% extends 'base.html' %} {% block content %}
+<div class="delete-confirmation animate-fade-in">
+  <div class="delete-icon">⚠️</div>
+  <h3 class="page-title mb-3">Confirm Delete</h3>
+  <div class="delete-message">
+    <p>Are you sure you want to delete this student record?</p>
+    <p><strong>This action cannot be undone.</strong></p>
+  </div>
+  <div class="delete-actions">
+    <a href="/view" class="btn btn-light">Cancel</a>
+    <a href="/delete/confirm/{{ student.id }}" class="btn btn-danger"
+      >Yes, Delete</a
+    >
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="animate-fade-in">
+    <div class="page-header">
+        <h1 class="page-title">Add New Student</h1>
+        <p class="page-subtitle">Fill in the student information below</p>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">📝 Student Information Form</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" class="form-container">
+                <div class="form-group">
+                    <label class="form-label" for="name">
+                        <strong>Full Name *</strong>
+                    </label>
+                    <input type="text" class="form-control" id="name" name="name" 
+                           placeholder="Enter student's full name" required 
+                           value="{{ request.form.get('name', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="class">
+                        <strong>Class/Grade *</strong>
+                    </label>
+                    <input type="text" class="form-control" id="class" name="class" 
+                           placeholder="e.g., 10th Grade, Class XII" required
+                           value="{{ request.form.get('class', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="roll_no">
+                        <strong>Roll Number *</strong>
+                    </label>
+                    <input type="text" class="form-control" id="roll_no" name="roll_no" 
+                           placeholder="Enter roll number" required
+                           value="{{ request.form.get('roll_no', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="gender">
+                        <strong>Gender *</strong>
+                    </label>
+                    <select class="form-control" id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male" {{ 'selected' if request.form.get('gender') == 'Male' }}>Male</option>
+                        <option value="Female" {{ 'selected' if request.form.get('gender') == 'Female' }}>Female</option>
+                        <option value="Other" {{ 'selected' if request.form.get('gender') == 'Other' }}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="address">
+                        <strong>Address</strong>
+                    </label>
+                    <input type="text" class="form-control" id="address" name="address" 
+                           placeholder="Enter complete address (optional)"
+                           value="{{ request.form.get('address', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        <strong>Email Address</strong>
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email" 
+                           placeholder="Enter email address (optional)"
+                           value="{{ request.form.get('email', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">
+                        <strong>Phone Number</strong>
+                    </label>
+                    <input type="tel" class="form-control" id="phone" name="phone" 
+                           placeholder="Enter phone number (optional)"
+                           value="{{ request.form.get('phone', '') }}">
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/view" class="btn btn-light me-2">Cancel</a>
+                    <button type="submit" class="btn btn-success btn-lg">
+                        ✅ Add Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

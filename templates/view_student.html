@@ -1,0 +1,115 @@
+{% extends 'base.html' %} {% block content %}
+<div class="animate-fade-in">
+  <div class="page-header">
+    <h1 class="page-title">All Students</h1>
+    <p class="page-subtitle">
+      {% if students %} Showing {{ students|length }} student{{ 's' if
+      students|length != 1 else '' }} {% else %} No students found {% endif %}
+    </p>
+  </div>
+
+  {% if students %}
+  <div class="card">
+    <div class="card-header">
+      <div class="d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">📋 Student Records</h4>
+        <a href="/add" class="btn btn-primary"> ➕ Add New Student </a>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Roll No</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          <tr>
+            <td><strong>#{{ s.id }}</strong></td>
+            <td>
+              <strong>{{ s.name }}</strong>
+            </td>
+            <td>{{ s.class }}</td>
+            <td><span class="badge bg-primary">{{ s.roll_no }}</span></td>
+            <td>
+              <span
+                class="badge {{ 'bg-info' if s.gender == 'Male' else 'bg-warning' if s.gender == 'Female' else 'bg-secondary' }}"
+              >
+                {{ s.gender }}
+              </span>
+            </td>
+            <td>
+              {% if s.address %} {{ s.address[:30] }}{{ '...' if
+              s.address|length > 30 else '' }} {% else %}
+              <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if s.email %}
+              <a href="mailto:{{ s.email }}" class="text-decoration-none">
+                {{ s.email }}
+              </a>
+              {% else %}
+              <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if s.phone %}
+              <a href="tel:{{ s.phone }}" class="text-decoration-none">
+                {{ s.phone }}
+              </a>
+              {% else %}
+              <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="action-buttons">
+                <a
+                  href="/update/{{ s.id }}"
+                  class="btn btn-warning btn-sm"
+                  title="Edit Student"
+                >
+                  ✏️ Edit
+                </a>
+                <a
+                  href="/delete/{{ s.id }}"
+                  class="btn btn-danger btn-sm"
+                  title="Delete Student"
+                >
+                  🗑️ Delete
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="card text-center">
+    <div class="card-body p-5">
+      <div class="mb-4">
+        <div style="font-size: 4rem; color: #64748b">📚</div>
+      </div>
+      <h4 class="text-muted mb-3">No Students Found</h4>
+      <p class="text-muted mb-4">
+        You haven't added any students yet. Get started by adding your first
+        student record.
+      </p>
+      <a href="/add" class="btn btn-primary btn-lg"> ➕ Add First Student </a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %} {% block content %}
+<div class="welcome-container animate-fade-in">
+  <div class="page-header">
+    <h1 class="page-title">Welcome to Student Management System</h1>
+    <p class="page-subtitle">
+      Manage your student records efficiently and securely
+    </p>
+  </div>
+
+  <div class="welcome-text">
+    <p>
+      Our comprehensive student management system helps you organize, track, and
+      manage student information with ease. Use the features below to get
+      started.
+    </p>
+  </div>
+
+  <div class="feature-cards">
+    <div class="feature-card">
+      <div class="feature-icon">👨‍🎓</div>
+      <h4>Add Students</h4>
+      <p>
+        Register new students with complete information including personal
+        details and contact information.
+      </p>
+      <a href="/add" class="btn btn-primary">Add Student</a>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h4>View Records</h4>
+      <p>
+        Browse through all student records in a clean, organized table with
+        search and filter capabilities.
+      </p>
+      <a href="/view" class="btn btn-primary">View Students</a>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">✏️</div>
+      <h4>Update Information</h4>
+      <p>
+        Edit student information quickly and easily. Keep records up-to-date
+        with current information.
+      </p>
+      <a href="/view" class="btn btn-secondary">Manage Records</a>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <h4>Secure & Reliable</h4>
+      <p>
+        Your data is stored securely with proper validation and error handling
+        for a reliable experience.
+      </p>
+      <button class="btn btn-light" disabled>Protected</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
